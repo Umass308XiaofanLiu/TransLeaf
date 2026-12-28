@@ -48,11 +48,21 @@ translation requests.
   - glossary suggestions mined from the translation memory by source/target co-occurrence;
   - suggestions for source phrases that are semantically close to a glossary entry, found by embedding similarity and filtered by lexical and antonym guards.
 - Optional modes that keep technical terms in English and that supply a domain hint for ambiguous terms.
-- PDF-to-LaTeX conversion with a vision-language model.
+- PDF-to-LaTeX conversion with a vision-language model; see [PDF to LaTeX](#pdf-to-latex).
 - An AI assistant with tool access to the open project.
 - An English or Chinese interface, selectable in Settings and remembered per browser.
 
 ![Source editor with local compilation and the integrated PDF viewer](docs/screenshots/editor-pdf.png)
+
+## PDF to LaTeX
+
+TransLeaf can also start from a PDF instead of LaTeX source:
+
+1. **Read.** Each page is rendered as an image and transcribed by a vision-language model into LaTeX: headings, equations, tables, algorithms and figures.
+2. **Extract figures.** Each figure is cropped from the page. A fallback crop runs when the first attempt fails.
+3. **Place figures.** Each figure is moved to just after the line that first mentions it. If no mention is found, it stays where it was.
+4. **Rebuild references.** The reference list is parsed into BibTeX.
+5. **Check.** The result is compiled with the local TeX Live. If it fails, a model is asked to repair the page that caused the error, and any remaining problem is reported.
 
 ## Quick start
 
